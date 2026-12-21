@@ -3,6 +3,7 @@ import Icon from '@/Components/Icons';
 import { useT } from '@/lib/i18n';
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useMemo, useState } from 'react';
+import ScenarioText from '@/Components/ScenarioText';
 
 function shuffle(arr) {
     const a = [...arr];
@@ -143,7 +144,7 @@ export default function Flashcards({ certification, cards: initialCards }) {
                             <div className="my-6 flex-1">
                                 {card.scenario && (
                                     <div className="mb-4 rounded-xl border-l-4 border-brand-500 bg-brand-500/5 p-3 text-sm text-ink-600 dark:text-ink-300">
-                                        {card.scenario}
+                                        <ScenarioText text={card.scenario} />
                                     </div>
                                 )}
                                 <p className="whitespace-pre-line text-2xl font-bold leading-snug text-ink-900 dark:text-white sm:text-3xl">

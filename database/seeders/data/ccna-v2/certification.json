@@ -1,0 +1,19 @@
+{
+    "syllabus_blueprint": {
+        "infrastructure-connectivity": 25,
+        "switching-access": 25,
+        "ip-routing": 20,
+        "services-security": 20,
+        "ai-operations": 10
+    },
+    "description": "Cisco Certified Network Associate (v2.0) - infrastructure, switching, routing, services and security, AI and operations.",
+    "long_description": "The CCNA (Cisco Certified Network Associate) is the gateway to networking careers. Since February 3, 2027, the 200-301 exam follows the v2.0 blueprint, organized in five domains: network infrastructure and connectivity (cabling, IPv4/IPv6, wireless, client connectivity, DHCP), switching and network access (trunks, EtherChannel, edge ports, CDP/LLDP, Rapid PVST+), IP routing (routing table, static routes, OSPFv2 and OSPFv3, HSRP and VRRP), network services and security (AAA, SFTP/SCP, NAT/PAT, DNS, VPN, ACLs, Layer 2 security), and AI with network operations and management (agentic AI, prompts, management approaches, SNMP, Ansible, syslog). Many topics are about troubleshooting from real command output. It's one of the most recognized IT certifications and a common first step towards CCNP and CCIE, which have no formal prerequisites.",
+    "validity_note": "Valid for 3 years. Cisco does not publish the passing score or the number of questions; the exam uses a scaled score, and the commonly quoted figure of about 825/1000 is unofficial. Renewal: retake the exam, pass a higher-level Cisco exam (CCNP, CCIE), or earn 30 CE credits. No grace period.",
+    "translations": {
+        "fr": {
+            "description": "Cisco Certified Network Associate (v2.0) - infrastructure, commutation, routage, services et sécurité, IA et exploitation.",
+            "long_description": "La CCNA (Cisco Certified Network Associate) est la porte d'entrée aux métiers du réseau. Depuis le 3 février 2027, l'examen 200-301 suit le programme v2.0, organisé en cinq domaines : infrastructure et connectivité réseau (câblage, IPv4/IPv6, sans fil, connectivité des postes, DHCP), commutation et accès réseau (trunks, EtherChannel, ports d'accès, CDP/LLDP, Rapid PVST+), routage IP (table de routage, routes statiques, OSPFv2 et OSPFv3, HSRP et VRRP), services réseau et sécurité (AAA, SFTP/SCP, NAT/PAT, DNS, VPN, ACL, sécurité de niveau 2), et IA avec exploitation et gestion du réseau (IA agentique, requêtes, approches de gestion, SNMP, Ansible, syslog). Beaucoup de sujets portent sur le dépannage à partir de vraies sorties de commandes. C'est l'une des certifications IT les plus reconnues et une première étape courante vers CCNP et CCIE, qui n'ont pas de prérequis formel.",
+            "validity_note": "Valide 3 ans. Cisco ne publie ni le seuil de réussite ni le nombre de questions : l'examen utilise un score sur une échelle, et le chiffre souvent cité d'environ 825/1000 n'est pas officiel. Renouvellement : repasser l'examen, réussir un examen Cisco de niveau supérieur (CCNP, CCIE) ou cumuler 30 CE credits. Aucune période de grâce."
+        }
+    }
+}

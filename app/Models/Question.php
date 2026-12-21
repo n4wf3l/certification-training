@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Question extends Model
 {
     protected $fillable = [
+        'retired_at',
         'certification_id',
         'position',
         'topic',
@@ -27,6 +28,7 @@ class Question extends Model
     protected $casts = [
         'translations' => 'array',
         'matching_pairs' => 'array',
+        'retired_at' => 'datetime',
     ];
 
     public function correctAnswerIds(): array

@@ -22,7 +22,7 @@
         "navigation_mode": "sequential_locked",
         "validity_months": 36,
         "validity_note": "Valid for 3 years. Cisco does not publish the passing score; the exam uses a scaled score, and the commonly quoted figure of about 825/1000 is unofficial. Renewal: retake the exam, pass a higher-level Cisco exam (CCNP, CCIE), or earn 30 CE credits. No grace period.",
-        "version_retires_at": null,
+        "version_retires_at": "2027-02-02T00:00:00+00:00",
         "questions_updated_at": "2026-11-17T18:11:08+00:00",
         "course_blocks": [
             {

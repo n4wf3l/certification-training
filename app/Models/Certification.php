@@ -99,7 +99,14 @@ class Certification extends Model
         });
     }
 
+    /** Banque en vigueur : sans les questions retirees (hors du programme actuel). */
     public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class)->whereNull('retired_at')->orderBy('position');
+    }
+
+    /** Toutes les questions, retirees comprises (admin, sauvegardes, seeders). */
+    public function allQuestions(): HasMany
     {
         return $this->hasMany(Question::class)->orderBy('position');
     }

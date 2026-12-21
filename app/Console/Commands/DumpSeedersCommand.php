@@ -109,6 +109,8 @@ class DumpSeedersCommand extends Command
                 'explanation' => $q->explanation,
                 'question_type' => $q->question_type ?? 'multiple_choice',
                 'matching_pairs' => $q->matching_pairs,
+                // Question retiree (hors programme) : gardee pour l'historique, exclue des tirages.
+                'retired_at' => $q->retired_at?->toIso8601String(),
                 'answers' => $q->answers->map(fn (Answer $a) => [
                     'letter' => $a->letter,
                     'answer_text' => $a->answer_text,

@@ -2,6 +2,7 @@ import Icon from '@/Components/Icons';
 import { useLocale, useT } from '@/lib/i18n';
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useMemo, useState } from 'react';
+import ScenarioText from '@/Components/ScenarioText';
 
 const LS_PICKS = 'hero_quiz.picks';
 const LS_INDEX = 'hero_quiz.index';
@@ -111,7 +112,7 @@ export default function HeroQuizTeaser({ questions: initialQuestions }) {
                     )}
                     {question.scenario && (
                         <div className="mb-3 rounded-lg border-l-2 border-brand-500 bg-brand-500/5 p-2.5 text-xs italic leading-relaxed text-ink-600 dark:text-ink-300">
-                            {question.scenario}
+                            <ScenarioText text={question.scenario} />
                         </div>
                     )}
                     <p className="text-sm font-semibold leading-snug text-ink-900 dark:text-white">

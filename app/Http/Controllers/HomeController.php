@@ -59,6 +59,7 @@ class HomeController extends Controller
     {
         // On récupère les IDs, shuffle côté PHP (Question a un default orderBy('position'))
         $ids = Question::query()
+            ->whereNull('retired_at')
             ->whereHas('certification', fn ($q) => $q->where('is_active', true))
             ->reorder()
             ->pluck('id', 'certification_id');
@@ -68,6 +69,7 @@ class HomeController extends Controller
         // Regroupe par certif → shuffle chaque groupe → prend 1 par certif dans l'ordre
         // (garantit la diversité tant qu'il y a assez de certifs)
         $byCert = Question::query()
+            ->whereNull('retired_at')
             ->whereHas('certification', fn ($q) => $q->where('is_active', true))
             ->reorder()
             ->get(['id', 'certification_id'])
@@ -82,6 +84,7 @@ class HomeController extends Controller
         // S'il en manque encore (< count certifs), on complète avec des ids aléatoires globaux
         while ($picked->count() < $count) {
             $remaining = Question::query()
+                ->whereNull('retired_at')
                 ->whereHas('certification', fn ($q) => $q->where('is_active', true))
                 ->whereNotIn('id', $picked)
                 ->reorder()

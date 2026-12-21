@@ -19,3 +19,7 @@ Schedule::command('study-plan:digest')->weeklyOn(1, '08:00');
 
 // Comptes sans visite depuis 60 jours : prevenance a J-7, puis suppression. Chaque nuit a 3h.
 Schedule::command('accounts:purge-inactive')->dailyAt('03:00');
+
+// CCNA : bascule automatique sur le programme v2.0 des le 3 fevrier 2027 (premier
+// jour d'examen v2.0 chez Cisco). Ne fait rien avant la date ni une fois la bascule faite.
+Schedule::command('certifloop:ccna-v2 --if-due')->hourly()->withoutOverlapping();

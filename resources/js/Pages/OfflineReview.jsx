@@ -4,6 +4,7 @@ import { loadCache, clearCache } from '@/lib/offlineCache';
 import { useT, useLocale } from '@/lib/i18n';
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
+import ScenarioText from '@/Components/ScenarioText';
 
 function QuestionCard({ item }) {
     const t = useT();
@@ -23,7 +24,7 @@ function QuestionCard({ item }) {
             </div>
             {item.scenario && (
                 <div className="mb-3 rounded-lg border-l-4 border-brand-500 bg-brand-500/5 p-3 text-sm text-ink-700 dark:text-ink-200">
-                    {item.scenario}
+                    <ScenarioText text={item.scenario} />
                 </div>
             )}
             <h3 className="text-base font-semibold text-ink-900 dark:text-white">{item.question_text}</h3>

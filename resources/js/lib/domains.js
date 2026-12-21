@@ -19,6 +19,12 @@ export const DOMAIN_KEY_MAP = {
     'ip-services': 'domain_ip_services',
     'security-fundamentals': 'domain_security_fundamentals',
     'automation-programmability': 'domain_automation',
+    // CCNA 200-301 v2.0 (a partir du 3 fevrier 2027)
+    'infrastructure-connectivity': 'domain_infrastructure_connectivity',
+    'switching-access': 'domain_switching_access',
+    'ip-routing': 'domain_ip_routing',
+    'services-security': 'domain_services_security',
+    'ai-operations': 'domain_ai_operations',
 };
 
 export function domainLabel(t, key) {

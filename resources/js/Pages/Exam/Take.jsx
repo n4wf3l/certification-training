@@ -7,6 +7,7 @@ import { Head, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { pushToast } from '@/Components/Toaster';
+import ScenarioText from '@/Components/ScenarioText';
 
 function formatTime(seconds) {
     if (seconds < 0) seconds = 0;
@@ -556,7 +557,7 @@ export default function Take({ attempt, certification, questions, cert_progress 
 
             <div className={`mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-8 ${isInstant && currentVerdict !== null ? 'pb-40' : 'pb-8'}`}>
                 <div className="grid gap-6 lg:grid-cols-[1fr_240px]">
-                    <div className="sm:card sm:p-10 animate-fade-up" key={q.id}>
+                    <div className="min-w-0 sm:card sm:p-10 animate-fade-up" key={q.id}>
                         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                             <div className="badge-brand hidden sm:inline-flex">
                                 {t('exam_take.question_progress', { n: q.position, total: totalQuestions })}
@@ -568,7 +569,7 @@ export default function Take({ attempt, certification, questions, cert_progress 
                         {q.scenario && (
                             <div className="mb-6 rounded-xl border-l-4 border-brand-500 bg-brand-500/5 p-4 text-ink-700 dark:text-ink-200">
                                 <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-500">{t('exam_take.context_label')}</div>
-                                {q.scenario}
+                                <ScenarioText text={q.scenario} />
                             </div>
                         )}
                         <h2 className="mb-4 whitespace-pre-line text-xl font-bold leading-snug text-ink-900 dark:text-white sm:text-3xl">

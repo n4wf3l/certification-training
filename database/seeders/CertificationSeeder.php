@@ -82,13 +82,13 @@ class CertificationSeeder extends Seeder
                 continue;
             }
 
-            if ($protectExisting && $cert->questions()->exists()) {
+            if ($protectExisting && $cert->allQuestions()->exists()) {
                 $kept[] = $data['slug'];
                 continue;
             }
 
             // Purge puis réinsère - évite d'accumuler des doublons quand on re-seed
-            $cert->questions()->delete();
+            $cert->allQuestions()->delete();
             foreach ($snapshot as $qData) {
                 $question = Question::create([
                     'certification_id' => $cert->id,
@@ -102,6 +102,7 @@ class CertificationSeeder extends Seeder
                     'explanation' => $qData['explanation'] ?? null,
                     'question_type' => $qData['question_type'] ?? 'multiple_choice',
                     'matching_pairs' => $qData['matching_pairs'] ?? null,
+                    'retired_at' => $qData['retired_at'] ?? null,
                 ]);
                 foreach ($qData['answers'] as $aData) {
                     Answer::create([

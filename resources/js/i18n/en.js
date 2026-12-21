@@ -381,6 +381,11 @@ export default {
         domain_ip_services: 'IP Services',
         domain_security_fundamentals: 'Security Fundamentals',
         domain_automation: 'Automation and Programmability',
+        domain_infrastructure_connectivity: 'Network infrastructure and connectivity',
+        domain_switching_access: 'Switching and network access',
+        domain_ip_routing: 'IP routing',
+        domain_services_security: 'Network services and security',
+        domain_ai_operations: 'AI, network operations and management',
         // Mastery card
         mastery_title: 'Your pool mastery',
         mastery_subtitle: 'A question is mastered after 2 consecutive correct answers.',

@@ -9,6 +9,7 @@ import { domainLabel } from '@/lib/domains';
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import ScenarioText from '@/Components/ScenarioText';
 
 function formatDuration(seconds) {
     if (!seconds) return '-';
@@ -609,9 +610,9 @@ export default function Result({ attempt, certification, details, mastery, compa
                                 </div>
                                 <div className="p-4">
                                     {currentDetail.scenario && (
-                                        <p className="mb-3 rounded-lg bg-white/50 p-3 text-sm italic text-ink-600 dark:bg-ink-900/40 dark:text-ink-400">
-                                            {currentDetail.scenario}
-                                        </p>
+                                        <div className="mb-3 rounded-lg bg-white/50 p-3 text-sm text-ink-600 dark:bg-ink-900/40 dark:text-ink-400">
+                                            <ScenarioText text={currentDetail.scenario} />
+                                        </div>
                                     )}
                                     <p className="mb-3 whitespace-pre-line text-sm font-medium text-ink-900 dark:text-white">{currentDetail.question_text}</p>
 

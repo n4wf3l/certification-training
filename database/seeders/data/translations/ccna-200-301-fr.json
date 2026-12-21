@@ -3,7 +3,7 @@
         "certification_slug": "ccna-200-301",
         "locale": "fr",
         "canonical_from": "en",
-        "dumped_at": "2026-11-23",
+        "dumped_at": "2026-12-21",
         "source": "certifloop:dump-seeders",
         "coverage": {
             "questions_translated": 368,
@@ -207,7 +207,7 @@
             "topic": "Principes sans fil",
             "scenario": "Trois points d’accès 2,4 GHz proches doivent être configurés afin de réduire au minimum le chevauchement de canaux.",
             "question_text": "Quel ensemble de canaux est approprié dans un domaine réglementaire utilisant les canaux 1 à 11 ?",
-            "explanation": "En 2,4 GHz, chaque canal fait 22 MHz de large. Sur le spectre 2412-2462 MHz (canaux 1-11 du domaine FCC), seuls trois canaux ne se chevauchent pas : 1, 6 et 11. Toute autre combinaison génère de l'interférence co-canal.",
+            "explanation": "En 2,4 GHz, chaque canal fait 22 MHz de large et les canaux sont espacés de 5 MHz. Sur les canaux 1 à 11 (domaine FCC), seuls 1, 6 et 11 ne se chevauchent pas. Tout autre ensemble se chevauche et provoque de l'interférence entre canaux adjacents.",
             "answers": {
                 "A": {
                     "text": "1, 5 et 9",
@@ -447,7 +447,7 @@
             "topic": "Connexions d’infrastructure WLAN",
             "scenario": "Un WLC central transporte plusieurs VLAN clients vers un commutateur par une seule connexion logique composée de plusieurs liens physiques.",
             "question_text": "Quelle combinaison décrit le mieux cette connexion ?",
-            "explanation": "Côté WLC, plusieurs interfaces physiques sont regroupées en LAG (Link Aggregation) pour former un lien logique unique côté switch. Ce lien doit être configuré en trunk 802.1Q afin de transporter plusieurs VLAN clients (management + interfaces dynamiques par WLAN).",
+            "explanation": "Côté WLC, plusieurs ports physiques sont regroupés en un LAG que le switch voit comme un EtherChannel statique (channel-group <n> mode on, sans LACP ni PAgP). Le port-channel doit être un trunk 802.1Q pour transporter le VLAN de management et les VLAN clients.",
             "answers": {
                 "A": {
                     "text": "Port d’accès et PortFast",
@@ -687,7 +687,7 @@
             "topic": "OSPFv2 à zone unique",
             "scenario": "Deux routeurs OSPFv2 directement connectés ne deviennent pas voisins. Leurs adresses appartiennent au même sous-réseau et leurs interfaces sont actives, mais l’un est en zone 0 et l’autre en zone 1.",
             "question_text": "Quelle correction est nécessaire ?",
-            "explanation": "Une adjacence OSPF exige entre autres : même area, mêmes timers hello/dead, même MTU, même type de réseau. Deux interfaces voisines ne peuvent pas être respectivement en area 0 et area 1 : elles doivent être dans la même area.",
+            "explanation": "Une adjacence OSPF exige entre autres : la même area sur le lien, le même sous-réseau et le même masque, des timers hello/dead identiques, le même MTU, la même authentification et des router ID uniques. Deux interfaces voisines ne peuvent pas être respectivement en area 0 et en area 1 : elles doivent être dans la même area.",
             "answers": {
                 "A": {
                     "text": "Attribuer le même Router ID aux deux routeurs",
@@ -951,7 +951,7 @@
             "topic": "Protocoles de sécurité sans fil",
             "scenario": "Une entreprise remplace un ancien WLAN utilisant WPA par une solution moderne offrant une meilleure protection contre les attaques par dictionnaire hors ligne et une authentification plus robuste.",
             "question_text": "Quel protocole sans fil répond le mieux à cette exigence ?",
-            "explanation": "WPA3 remplace le handshake 4-way de WPA2/PSK (vulnérable aux attaques par dictionnaire hors ligne) par SAE (Simultaneous Authentication of Equals, alias Dragonfly), qui empêche cette attaque. WPA3 est le protocole moderne recommandé.",
+            "explanation": "WPA3-Personal remplace l'échange de clé pré-partagée de WPA2 par SAE (Simultaneous Authentication of Equals). Le handshake 4-way a toujours lieu ensuite, mais un handshake capturé ne permet plus d'attaque par dictionnaire hors ligne, et chaque session bénéficie de la confidentialité persistante (forward secrecy). WPA3 est le protocole moderne recommandé.",
             "answers": {
                 "A": {
                     "text": "WPA avec TKIP",
@@ -1047,7 +1047,7 @@
             "topic": "Sécurité de couche 2",
             "scenario": "Un commutateur doit bloquer les réponses ARP falsifiées en vérifiant les associations IP-MAC apprises par DHCP snooping.",
             "question_text": "Quelle fonction faut-il activer ?",
-            "explanation": "Dynamic ARP Inspection (DAI) valide chaque réponse ARP contre la table de bindings DHCP snooping. Les paquets ARP dont l'association IP/MAC ne correspond pas à un binding valide sont rejetés - protection contre l'ARP spoofing et le MITM.",
+            "explanation": "Dynamic ARP Inspection (DAI) intercepte les paquets ARP (requêtes et réponses) sur les ports non fiables (untrusted) et vérifie l'IP et la MAC de l'émetteur dans la table de bindings DHCP snooping. Les paquets ARP sans binding correspondant sont rejetés, ce qui bloque l'ARP spoofing et les attaques de l'homme du milieu. Les ports fiables (trusted, les uplinks) ne sont pas inspectés.",
             "answers": {
                 "A": {
                     "text": "Port security",
@@ -1071,7 +1071,7 @@
             "topic": "Authentification, autorisation et comptabilité",
             "scenario": "Un serveur central vérifie d’abord l’identité d’un administrateur, détermine ensuite les commandes qu’il peut exécuter, puis journalise ces commandes.",
             "question_text": "Quel ordre AAA est décrit ?",
-            "explanation": "L'ordre AAA est toujours : Authentication (qui es-tu ?), Authorization (que peux-tu faire ?), Accounting (qu'as-tu fait ?). Un serveur TACACS+/RADIUS remplit ces trois rôles séquentiellement dans cet ordre.",
+            "explanation": "L'ordre AAA est : Authentication (qui es-tu ?), Authorization (que peux-tu faire ?), Accounting (qu'as-tu fait ?). L'autorisation commande par commande et la journalisation des commandes pour l'administration des équipements se font en général avec TACACS+, qui sépare les trois fonctions ; RADIUS combine authentification et autorisation.",
             "answers": {
                 "A": {
                     "text": "Autorisation, authentification, comptabilité",
@@ -1119,7 +1119,7 @@
             "topic": "Architecture contrôlée par logiciel",
             "scenario": null,
             "question_text": "Dans une architecture basée sur contrôleur, quelle interface relie généralement le contrôleur aux équipements de l’infrastructure ?",
-            "explanation": "Dans un modèle SDN : les API northbound remontent du contrôleur vers les applis métier (REST/GraphQL). Les API southbound descendent du contrôleur vers les équipements (NETCONF, RESTCONF, OpenFlow) - c'est par elles que la configuration est poussée.",
+            "explanation": "Dans un modèle basé sur contrôleur, les API northbound relient le contrôleur aux applications et aux scripts (en général des API REST). Les API southbound relient le contrôleur aux équipements réseau (par exemple NETCONF, RESTCONF, OpenFlow ou CLI/SNMP) : c'est par elles que la configuration est poussée.",
             "answers": {
                 "A": {
                     "text": "API northbound",
@@ -1191,11 +1191,11 @@
             "topic": "Gestion de configuration",
             "scenario": "Une équipe veut décrire un état d’infrastructure souhaité, prévisualiser les changements nécessaires, puis créer ou modifier les ressources de manière déclarative.",
             "question_text": "Quel mécanisme du syllabus correspond le mieux à ce besoin ?",
-            "explanation": "Terraform est un outil IaC déclaratif : un fichier HCL décrit l'état souhaité, `terraform plan` prévisualise le delta entre l'état actuel et l'état cible, `terraform apply` matérialise les changements. Syslog, CDP et TFTP ne pilotent aucun état d'infrastructure.",
+            "explanation": "L'infrastructure as code décrit l'état souhaité dans des fichiers, prévisualise les changements par rapport à l'état actuel, puis les applique de façon déclarative. Syslog, CDP et TFTP ne gèrent aucun état d'infrastructure.",
             "answers": {
                 "A": {
-                    "text": "Terraform",
-                    "rationale": "Terraform : IaC déclaratif avec plan/apply - répond exactement au besoin."
+                    "text": "Infrastructure as code avec un outil déclaratif (par exemple Terraform)",
+                    "rationale": "Exactement le besoin décrit : état souhaité, aperçu des changements, application déclarative."
                 },
                 "B": {
                     "text": "Syslog",
@@ -1957,9 +1957,9 @@
         },
         "82": {
             "topic": "Redondance premier saut",
-            "scenario": "R1 est actif. Une opération de suivi détecte la perte de son lien WAN et diminue sa priorité sous celle de R2.",
+            "scenario": "R1 est actif. Une opération de suivi détecte la perte de son lien WAN et diminue sa priorité sous celle de R2. R2 est configuré avec preempt.",
             "question_text": "Quel avantage apporte ce suivi d'objet ?",
-            "explanation": "Le suivi permet de provoquer un basculement lorsqu'une ressource critique devient indisponible, même si le routeur reste lui-même opérationnel.",
+            "explanation": "Le suivi d'objet diminue la priorité du routeur actif quand une ressource critique, comme le lien WAN, tombe. Un routeur standby configuré avec preempt prend alors le rôle actif, même si R1 reste lui-même opérationnel (preempt est désactivé par défaut avec HSRP).",
             "answers": {
                 "A": {
                     "text": "Il permet un basculement lorsque le chemin amont est perdu",
@@ -2847,7 +2847,7 @@
             "topic": "Connexions WLAN",
             "scenario": "Un contrôleur WLAN utilise plusieurs interfaces physiques regroupées pour augmenter la capacité et la résilience vers le commutateur.",
             "question_text": "Comment la liaison logique résultante est-elle généralement présentée au commutateur ?",
-            "explanation": "Un LAG du contrôleur regroupe plusieurs liens physiques en une interface logique. Le commutateur configure généralement un EtherChannel et transporte plusieurs VLANs sur un trunk 802.1Q.",
+            "explanation": "Un LAG du contrôleur regroupe plusieurs ports physiques en une interface logique. Le switch doit configurer un EtherChannel statique (channel-group <n> mode on, sans LACP ni PAgP) en trunk 802.1Q portant le VLAN de management et les VLAN clients.",
             "answers": {
                 "A": {
                     "text": "Comme un EtherChannel trunk transportant plusieurs VLANs",
@@ -3255,7 +3255,7 @@
             "topic": "DNS",
             "scenario": null,
             "question_text": "Quel type d'enregistrement DNS associe directement un nom d'hôte à une adresse IPv6 ?",
-            "explanation": "Un enregistrement AAAA contient une adresse IPv6. Un enregistrement A contient une adresse IPv4, tandis qu'un CNAME crée un alias.",
+            "explanation": "Un enregistrement AAAA associe un nom d'hôte à une adresse IPv6. Un enregistrement A associe un nom à une adresse IPv4, un MX désigne le serveur de messagerie d'un domaine, et un PTR associe une adresse à un nom pour la résolution inverse.",
             "answers": {
                 "A": {
                     "text": "AAAA",
@@ -3639,7 +3639,7 @@
         "152": {
             "topic": "Ports bien connus",
             "scenario": null,
-            "question_text": "Associez chaque numéro de port TCP à son service standard.",
+            "question_text": "Associez chaque numéro de port connu (well-known port) à son service standard.",
             "explanation": "Les ports 0-1023 sont les \"well-known ports\" assignés par l'IANA. SSH=22 (chiffré), Telnet=23 (non chiffré), DNS=53, HTTP=80, HTTPS=443.",
             "answers": {},
             "matching_pairs": [
@@ -3748,7 +3748,7 @@
             "topic": "Normes 802.11",
             "scenario": null,
             "question_text": "Associez chaque norme Wi-Fi à sa (ses) bande(s) de fréquence.",
-            "explanation": "802.11a : 5 GHz uniquement. 802.11b : 2.4 GHz uniquement. 802.11n (Wi-Fi 4) : dual-band 2.4 et 5 GHz. 802.11ac (Wi-Fi 5) : 5 GHz uniquement. 802.11ax (Wi-Fi 6) : dual-band 2.4 et 5 GHz (Wi-Fi 6E ajoute la bande 6 GHz).",
+            "explanation": "802.11a : 5 GHz uniquement. 802.11b : 2,4 GHz uniquement. 802.11n (Wi-Fi 4) : 2,4 et 5 GHz. 802.11ax dans sa version Wi-Fi 6E ajoute la bande des 6 GHz aux bandes 2,4 et 5 GHz.",
             "answers": {},
             "matching_pairs": [
                 {
@@ -3757,44 +3757,36 @@
                 },
                 {
                     "left": "802.11b",
-                    "right": "2.4 GHz uniquement"
+                    "right": "2,4 GHz uniquement"
                 },
                 {
                     "left": "802.11n (Wi-Fi 4)",
-                    "right": "2.4 GHz et 5 GHz"
+                    "right": "2,4 GHz et 5 GHz"
                 },
                 {
-                    "left": "802.11ac (Wi-Fi 5)",
-                    "right": "5 GHz uniquement"
-                },
-                {
-                    "left": "802.11ax (Wi-Fi 6)",
-                    "right": "2.4 GHz et 5 GHz"
+                    "left": "802.11ax (Wi-Fi 6E)",
+                    "right": "2,4, 5 et 6 GHz"
                 }
             ]
         },
         "157": {
             "topic": "Spanning Tree",
             "scenario": null,
-            "question_text": "Associez chaque état de port STP (802.1D) à son comportement.",
-            "explanation": "Séquence STP classique : Blocking → Listening → Learning → Forwarding (Disabled = admin down). Le port n'apprend les MAC et ne fait forwarding que dans les états finaux correspondants.",
+            "question_text": "Associez chaque état de port Rapid PVST+ à son comportement.",
+            "explanation": "Rapid PVST+ (802.1w) ne garde que trois états : Discarding remplace les états Blocking, Listening et Disabled de 802.1D, Learning remplit la table MAC sans transmettre, et Forwarding correspond au fonctionnement normal.",
             "answers": {},
             "matching_pairs": [
                 {
-                    "left": "Blocking",
-                    "right": "Aucun forwarding, écoute les BPDU"
-                },
-                {
-                    "left": "Listening",
-                    "right": "Prépare le forwarding, aucun apprentissage MAC"
+                    "left": "Discarding",
+                    "right": "Rejette les trames et n'apprend pas les adresses MAC"
                 },
                 {
                     "left": "Learning",
-                    "right": "Apprend les MAC, aucun forwarding"
+                    "right": "Apprend les adresses MAC mais ne transmet pas les trames"
                 },
                 {
                     "left": "Forwarding",
-                    "right": "Fonctionnement normal"
+                    "right": "Transmet les trames et apprend les adresses MAC"
                 }
             ]
         },
@@ -3882,7 +3874,7 @@
         "161": {
             "topic": "DHCP",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX informations fournies par un serveur DHCP à un client.",
+            "question_text": "Quelles sont les deux informations fournies par un serveur DHCPv4 à un client ? (Choisissez-en deux.)",
             "explanation": "Le message DHCPOFFER/ACK typique livre au minimum l'adresse IP, le masque, la passerelle par défaut, le(s) serveur(s) DNS et la durée du bail.",
             "answers": {
                 "A": {
@@ -3910,7 +3902,7 @@
         "162": {
             "topic": "OSPF",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX caractéristiques d'OSPFv2.",
+            "question_text": "Quelles sont les deux affirmations qui décrivent OSPFv2 ? (Choisissez-en deux.)",
             "explanation": "OSPFv2 est un protocole à état de liens (link-state) IGP, standard ouvert (RFC 2328), qui exécute Dijkstra sur la topologie apprise via les LSA. OSPFv3 est l'équivalent pour IPv6.",
             "answers": {
                 "A": {
@@ -3938,7 +3930,7 @@
         "163": {
             "topic": "VLAN",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX avantages des VLAN.",
+            "question_text": "Quels sont les deux avantages apportés par les VLAN ? (Choisissez-en deux.)",
             "explanation": "Un VLAN segmente le domaine de broadcast et isole logiquement les groupes d'utilisateurs sur une même infrastructure physique, sans exiger de recâbler.",
             "answers": {
                 "A": {
@@ -3966,7 +3958,7 @@
         "164": {
             "topic": "Spanning Tree",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX rôles de ports STP.",
+            "question_text": "Quels sont les deux rôles de port spanning tree ? (Choisissez-en deux.)",
             "explanation": "Les rôles STP sont : Root port (meilleur chemin vers le root bridge), Designated port (port choisi sur un segment), Alternate/Backup (RSTP). Trunk et Access sont des modes de port de commutation, pas des rôles STP.",
             "answers": {
                 "A": {
@@ -3994,7 +3986,7 @@
         "165": {
             "topic": "PAT / NAT overload",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX affirmations vraies concernant PAT (NAT overload).",
+            "question_text": "Quelles sont les deux affirmations vraies sur PAT (NAT overload) ? (Choisissez-en deux.)",
             "explanation": "PAT permet à plusieurs adresses privées de partager UNE adresse publique. Le routeur maintient une table de traduction indexée sur (IP interne, port interne) → (IP publique, port publique) pour distinguer les sessions.",
             "answers": {
                 "A": {
@@ -4022,12 +4014,12 @@
         "166": {
             "topic": "ACL",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX règles concernant l'application des ACL Cisco.",
-            "explanation": "Règles clés Cisco : une seule ACL par direction et par interface, un \"deny any\" implicite ferme chaque ACL, ACL étendue placée au plus près de la source, ACL standard au plus près de la destination.",
+            "question_text": "Quelles sont les deux règles qui s'appliquent aux ACL IPv4 sur Cisco IOS ? (Choisissez-en deux.)",
+            "explanation": "Règles clés : une seule ACL IPv4 par interface et par direction, et un « deny any » implicite ferme chaque ACL. Une ACL étendue se place au plus près de la source, une ACL standard au plus près de la destination. Sur l'IOS actuel, les ACL numérotées se modifient aussi par numéro de séquence.",
             "answers": {
                 "A": {
-                    "text": "Une seule ACL par direction et par interface",
-                    "rationale": "Deux ACL \"in\" sur la même interface est impossible."
+                    "text": "Une seule ACL IPv4 peut être appliquée par interface et par direction",
+                    "rationale": "Exact : une ACL par protocole, par interface et par direction."
                 },
                 "B": {
                     "text": "Un \"deny any\" implicite se trouve à la fin de chaque ACL",
@@ -4042,8 +4034,8 @@
                     "rationale": "Les ACL filtrent, elles ne modifient pas les paquets."
                 },
                 "E": {
-                    "text": "Les ACL numérotées peuvent être éditées ligne par ligne comme les ACL nommées",
-                    "rationale": "C'est justement la limite des ACL numérotées classiques."
+                    "text": "Une ACL standard peut filtrer sur les ports TCP de destination",
+                    "rationale": "Faux : une ACL standard ne compare que l'adresse IPv4 source ; filtrer des ports demande une ACL étendue."
                 }
             }
         },
@@ -4078,7 +4070,7 @@
         "168": {
             "topic": "Sécurité Wi-Fi",
             "scenario": null,
-            "question_text": "Sélectionnez DEUX protocoles de sécurité Wi-Fi modernes recommandés.",
+            "question_text": "Quels sont les deux protocoles de sécurité sans fil recommandés aujourd'hui ? (Choisissez-en deux.)",
             "explanation": "WPA2-Enterprise (802.1X + AES-CCMP) et WPA3 sont les protocoles modernes recommandés. WEP est cassé depuis 2001, WPA original (TKIP) est déprécié, Open ne fournit aucune protection.",
             "answers": {
                 "A": {
@@ -5665,7 +5657,7 @@
         },
         "234": {
             "topic": "Connexions physiques de l'infrastructure WLAN",
-            "scenario": "Un WLC avec LAG activé relie deux ports de distribution à Gi1/0/1 et Gi1/0/2 d'un commutateur Catalyst.\n\ninterface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 10,20,99\n channel-group 1 mode ?",
+            "scenario": "Un WLC AireOS avec LAG activé relie deux ports de distribution à Gi1/0/1 et Gi1/0/2 d'un commutateur Catalyst.\n\ninterface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 10,20,99\n channel-group 1 mode ?",
             "question_text": "Quel mode channel-group faut-il utiliser sur le commutateur ?",
             "explanation": "Un WLC avec LAG regroupe ses ports de distribution en une liaison logique, mais il n'exécute ni LACP ni PAgP. Côté commutateur, il faut donc un EtherChannel statique en channel-group mode on, configuré en trunk 802.1Q portant les VLAN de gestion et des clients. Un mode de négociation attendrait des paquets LACP ou PAgP qui n'arrivent pas.",
             "answers": {
@@ -6242,7 +6234,7 @@
         "258": {
             "topic": "Décision de transfert du routeur",
             "scenario": null,
-            "question_text": "Dans quel ordre un routeur Cisco applique-t-il ses critères pour choisir la route d'un paquet ?",
+            "question_text": "Quel critère a la plus haute priorité, suivi des autres, quand un routeur Cisco décide de la route utilisée par un paquet ?",
             "explanation": "Le transfert utilise la correspondance du préfixe le plus long parmi les routes installées. Le choix des routes installées se fait avant : pour un même préfixe appris de plusieurs sources, l'AD la plus basse l'emporte, et au sein d'un même protocole, la métrique la plus basse. Donc longueur de préfixe d'abord, puis AD, puis métrique.",
             "answers": {
                 "A": {
@@ -7306,8 +7298,8 @@
                     "rationale": "Une mauvaise passerelle ferait aussi échouer le ping vers 8.8.8.8."
                 },
                 "B": {
-                    "text": "Le serveur DNS ne répond pas aux requêtes",
-                    "rationale": "La résolution de noms échoue alors que la connectivité IP fonctionne : le DNS est en cause."
+                    "text": "La résolution de noms via le serveur DNS configuré échoue",
+                    "rationale": "Exact : le chemin IP fonctionne, seule la conversion d'un nom en adresse échoue."
                 },
                 "C": {
                     "text": "Le masque est trop court pour le LAN",
